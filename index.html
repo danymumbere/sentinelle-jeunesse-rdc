@@ -1,0 +1,187 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinelle Jeunesse RDC : Réponses Bibliques Campus</title><meta name="description" content="Appli offline-first pour étudiants chrétiens UNIKIN : réponses bibliques instantanées aux dilemmes sexe/argent/pouvoir en lingala/français kinois."><meta name="keywords" content="bible, etudiant, RDC, UNIKIN, offline, dilemme, ethique, sexualite, partage, PWA"><link rel="canonical" href="https://danymumbere.github.io/sentinelle-jeunesse-rdc/"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a7d6c"><meta property="og:type" content="website"><meta property="og:site_name" content="The Lamp's Mark"><meta property="og:title" content="Sentinelle Jeunesse RDC : Réponses Bibliques Campus"><meta property="og:description" content="Appli offline-first pour étudiants chrétiens UNIKIN : réponses bibliques instantanées aux dilemmes sexe/argent/pouvoir en lingala/français kinois."><meta property="og:url" content="https://danymumbere.github.io/sentinelle-jeunesse-rdc/"><meta property="og:image" content="https://danymumbere.github.io/sentinelle-jeunesse-rdc/og.svg"><meta property="og:image:alt" content="Sentinelle Jeunesse RDC : Réponses Bibliques Campus"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sentinelle Jeunesse RDC : Réponses Bibliques Campus"><meta name="twitter:description" content="Appli offline-first pour étudiants chrétiens UNIKIN : réponses bibliques instantanées aux dilemmes sexe/argent/pouvoir en lingala/français kinois."><meta name="twitter:image" content="https://danymumbere.github.io/sentinelle-jeunesse-rdc/og.svg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sentinelle Jeunesse RDC : Réponses Bibliques Campus","description":"Appli offline-first pour étudiants chrétiens UNIKIN : réponses bibliques instantanées aux dilemmes sexe/argent/pouvoir en lingala/français kinois.","url":"https://danymumbere.github.io/sentinelle-jeunesse-rdc/","applicationCategory":"LifestyleApplication","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"The Lamp's Mark","url":"https://thelampsmark.pages.dev/"}}</script><link rel="stylesheet" href="style.css"></head><body><!-- Onboarding Screen -->
+<section id="page-onboarding" class="page active" data-feature="onboarding-context" role="region" aria-label="Accueil et guide de démarrage">
+  <div class="onboarding-container">
+    <div class="onboarding-slides" id="onboarding-slides">
+      <div class="slide active" data-slide="1">
+        <h2>Bienvenue dans Sentinelle Jeunesse RDC</h2>
+        <p>Ton compagnon biblique pour répondre aux dilemmes du campus. Questions réelles, réponses prêtes à envoyer, 100% hors ligne.</p>
+      </div>
+      <div class="slide" data-slide="2">
+        <h2>Mode Urgence 🚨</h2>
+        <p>Un clic sur le bouton rouge « URGENCE » et tu as les 5 dilemmes critiques : prof qui drague, frais détournés, pression sexe, tricherie, avortement. Pas de recherche, juste l’essentiel.</p>
+      </div>
+      <div class="slide" data-slide="3">
+        <h2>Partage Fraternel</h2>
+        <p>Chaque réponse s’accompagne du verset et d’une prière. Appuie sur « Partager » → WhatsApp, SMS, Clipboard. Ton frère ou ta sœur reçoit le message complet, prêt à lire.</p>
+      </div>
+    </div>
+    <div class="onboarding-dots" id="onboarding-dots" aria-label="Progression du guide">
+      <span class="dot active" data-dot="1"></span>
+      <span class="dot" data-dot="2"></span>
+      <span class="dot" data-dot="3"></span>
+    </div>
+    <div class="onboarding-actions">
+      <button id="onboarding-next" class="btn btn-primary" data-feature="onboarding-context" aria-label="Étape suivante">Suivant</button>
+      <button id="onboarding-start" class="btn btn-secondary hidden" data-feature="onboarding-context" aria-label="Commencer l'application">Commencer</button>
+    </div>
+  </div>
+</section>
+
+<!-- Home Page -->
+<section id="page-home" class="page" data-feature="embedded-dilemmas" role="region" aria-label="Accueil avec dilemme du jour et catégories">
+  
+    <h1>Sentinelle Jeunesse</h1>
+    <button id="btn-urgence" class="btn btn-urgence" data-feature="instant-search" aria-label="Accès rapide aux 5 dilemmes critiques">🚨 URGENCE</button>
+  
+  
+  <section id="dilemma-of-day" class="dilemma-of-day" data-feature="embedded-dilemmas" aria-labelledby="dilemma-day-title">
+    <h2 id="dilemma-day-title">Dilemme du jour</h2>
+    <article class="dilemma-card" id="dilemma-day-card">
+      <div class="dilemma-card-category" id="dilemma-day-category"></div>
+      <h3 class="dilemma-card-question" id="dilemma-day-question"></h3>
+      <button class="btn btn-outline" id="btn-view-dilemma-day" data-feature="embedded-dilemmas">Voir la réponse</button>
+    </article>
+  </section>
+
+  <section class="categories-home" aria-labelledby="categories-home-title">
+    <h2 id="categories-home-title">Catégories principales</h2>
+    <ul id="list-categories-home" class="category-list" data-feature="embedded-dilemmas"></ul>
+  </section>
+</section>
+
+<!-- Search Page -->
+<section id="page-search" class="page" data-feature="instant-search" role="region" aria-label="Recherche instantanée de dilemmes">
+  
+    <h1>Rechercher</h1>
+  
+  <div class="search-bar">
+    <input type="search" id="input-search" placeholder="Rechercher un dilemme (prof, argent, couple...)" data-feature="instant-search" aria-label="Recherche par mot-clé" autocomplete="off">
+    <button id="btn-clear-search" class="btn btn-icon" data-feature="instant-search" aria-label="Effacer la recherche">✕</button>
+  </div>
+  <ul id="list-search-results" class="search-results" data-feature="instant-search" aria-label="Résultats de recherche"></ul>
+  <p id="search-empty" class="empty-state hidden" aria-live="polite">Aucun dilemme trouvé pour cette recherche.</p>
+</section>
+
+<!-- Categories Page -->
+<section id="page-categories" class="page" data-feature="embedded-dilemmas" role="region" aria-label="Toutes les catégories de dilemmes">
+  
+    <h1>Catégories</h1>
+  
+  <ul id="list-all-categories" class="category-list" data-feature="embedded-dilemmas"></ul>
+</section>
+
+<!-- Detail Page -->
+<section id="page-detail" class="page" data-feature="embedded-dilemmas" role="region" aria-label="Détail d'un dilemme avec réponse biblique">
+  
+    <h1 id="detail-category-title">Dilemme</h1>
+    <button class="btn btn-back" id="btn-back-detail" aria-label="Retour">←</button>
+  
+  <article class="dilemma-detail">
+    <div class="detail-meta">
+      <span class="detail-category" id="detail-category"></span>
+    </div>
+    <div id="detail-question" class="detail-section" data-feature="embedded-dilemmas">
+      <h2>Question / Situation</h2>
+      <p id="detail-question-text"></p>
+    </div>
+    <div id="detail-context" class="detail-section" data-feature="kinois-language">
+      <h2>Contexte Cité</h2>
+      <p id="detail-context-text"></p>
+    </div>
+    <div id="detail-answer" class="detail-section" data-feature="embedded-dilemmas">
+      <h2>Réponse Biblique Prête à Envoyer</h2>
+      <div id="detail-answer-text"></div>
+    </div>
+    <div id="detail-prayer" class="detail-section" data-feature="kinois-language">
+      <h2>Prière de Résistance</h2>
+      <p id="detail-prayer-text"></p>
+    </div>
+    <div class="detail-actions">
+      <button id="btn-copy-answer" class="btn btn-primary" data-feature="one-click-share" aria-label="Copier la réponse complète">📋 Copier la Réponse</button>
+      <button id="btn-share-native" class="btn btn-secondary" data-feature="one-click-share" aria-label="Partager via WhatsApp, SMS...">📤 Partager (WhatsApp...)</button>
+      <button id="btn-toggle-favorite" class="btn btn-outline" data-feature="favorites-history" aria-label="Ajouter aux favoris">★ Favori</button>
+    </div>
+  </article>
+</section>
+
+<!-- Favorites Page -->
+<section id="page-favorites" class="page" data-feature="favorites-history" role="region" aria-label="Mes favoris et historique">
+  
+    <h1>Mes Références</h1>
+  
+  <div class="favorites-tabs">
+    <button class="tab-btn active" data-tab="favorites" aria-selected="true">Favoris</button>
+    <button class="tab-btn" data-tab="history" aria-selected="false">Historique</button>
+  </div>
+  <ul id="list-favorites" class="favorites-list" aria-label="Liste des favoris"></ul>
+  <ul id="list-history" class="favorites-list hidden" aria-label="Historique récent"></ul>
+  <p id="favorites-empty" class="empty-state" aria-live="polite">Aucun favori pour l’instant. Explore les dilemmes et appuie sur « ★ Favori ».</p>
+  <p id="history-empty" class="empty-state hidden" aria-live="polite">Historique vide. Les dilemmes consultés apparaîtront ici.</p>
+</section>
+
+<!-- Settings Page -->
+<section id="page-settings" class="page" data-feature="accessibility-mobile" role="region" aria-label="Paramètres d'accessibilité et application">
+  
+    <h1>Paramètres</h1>
+  
+  <div class="settings-section">
+    <h2>Apparence</h2>
+    <div class="setting-row">
+      <label for="toggle-theme">Mode Sombre</label>
+      <input type="checkbox" id="toggle-theme" data-feature="accessibility-mobile" role="switch" aria-label="Activer le mode sombre">
+    </div>
+    <div class="setting-row">
+      <label for="range-font-size">Taille du texte</label>
+      <input type="range" id="range-font-size" min="14" max="24" value="16" step="1" data-feature="accessibility-mobile" aria-label="Ajuster la taille de police">
+      <span id="font-size-value">16px</span>
+    </div>
+  </div>
+  <div class="settings-section">
+    <h2>Application</h2>
+    <button id="btn-install-pwa" class="btn btn-primary" data-feature="pwa-installable" aria-label="Installer l'application sur l'écran d'accueil">📱 Installer sur l’écran d’accueil</button>
+    <button id="btn-reset-data" class="btn btn-danger" data-feature="zero-config" aria-label="Réinitialiser toutes les données locales">🗑️ Réinitialiser l’app</button>
+  </div>
+  <div class="settings-section">
+    <h2>À propos</h2>
+    <p class="app-version">Sentinelle Jeunesse RDC v1.0</p>
+    <p>100% hors ligne • Aucune donnée personnelle • Prêt à l’emploi</p>
+  </div>
+</section>
+
+<!-- Verse Modal -->
+<div id="modal-verse" class="modal hidden" data-feature="verse-viewer" role="dialog" aria-modal="true" aria-labelledby="modal-verse-title">
+  <div class="modal-content">
+    
+      <h2 id="modal-verse-title">Verset Biblique</h2>
+      <button id="btn-close-modal" class="btn btn-icon" data-feature="verse-viewer" aria-label="Fermer la modale">✕</button>
+    
+    <div class="modal-body">
+      <p id="modal-verse-ref" class="verse-ref"></p>
+      <p id="modal-verse-text" class="verse-text"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav id="bottom-nav" class="bottom-nav" role="navigation" aria-label="Navigation principale">
+  <button id="nav-home" class="nav-btn active" data-page="home" data-feature="offline-first" aria-label="Accueil">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Accueil</span>
+  </button>
+  <button id="nav-search" class="nav-btn" data-page="search" data-feature="instant-search" aria-label="Rechercher">
+    <span class="nav-icon">🔍</span>
+    <span class="nav-label">Rechercher</span>
+  </button>
+  <button id="nav-categories" class="nav-btn" data-page="categories" data-feature="embedded-dilemmas" aria-label="Catégories">
+    <span class="nav-icon">📂</span>
+    <span class="nav-label">Catégories</span>
+  </button>
+  <button id="nav-favorites" class="nav-btn" data-page="favorites" data-feature="favorites-history" aria-label="Mes Références">
+    <span class="nav-icon">⭐</span>
+    <span class="nav-label">Mes Références</span>
+  </button>
+  <button id="nav-settings" class="nav-btn" data-page="settings" data-feature="accessibility-mobile" aria-label="Paramètres">
+    <span class="nav-icon">⚙️</span>
+    <span class="nav-label">Paramètres</span>
+  </button>
+</nav><footer class="tlm"><p>Créé par <a href="https://thelampsmark.pages.dev/" target="_blank" rel="noopener">The Lamp's Mark</a></p><p>Cette application est gratuite. Pour la soutenir : mobile money Africell <strong>0906253050</strong></p><p><a href="https://wa.me/?text=Sentinelle%20Jeunesse%20RDC%20%3A%20R%C3%A9ponses%20Bibliques%20Campus%20https%3A%2F%2Fdanymumbere.github.io%2Fsentinelle-jeunesse-rdc%2F" target="_blank" rel="noopener">Partager sur WhatsApp</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdanymumbere.github.io%2Fsentinelle-jeunesse-rdc%2F" target="_blank" rel="noopener">Facebook</a> · <button type="button" id="tlm-share">Partager</button></p></footer><script>document.getElementById('tlm-share').onclick=()=>navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('Lien copié'))</script><script type="module" src="js/app.js"></script></body></html>
