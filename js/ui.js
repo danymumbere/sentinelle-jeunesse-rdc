@@ -31,14 +31,36 @@ export const ui = {
   },
 
   updateDetailView: (dilemma) => {
-    // Utilisation des IDs du contrat
-    document.getElementById('detail-question').textContent = dilemma.question;
-    document.getElementById('detail-context').textContent = dilemma.context;
-    document.getElementById('detail-answer').textContent = dilemma.answer;
-    document.getElementById('detail-prayer').textContent = dilemma.prayer;
-    // Pour le verset, on suppose une structure interne dans la modale
-    document.getElementById('modal-verse').querySelector('.verse-ref').textContent = dilemma.verseRef;
-    document.getElementById('modal-verse').querySelector('.verse-text').textContent = dilemma.verseText;
+    // Utilisation des IDs du contrat avec les conteneurs du HTML
+    const qEl = document.getElementById('detail-question');
+    if (qEl) {
+      const p = qEl.querySelector('p') || document.createElement('p');
+      p.textContent = dilemma.question;
+      if (!qEl.querySelector('p')) qEl.appendChild(p);
+    }
+    const cEl = document.getElementById('detail-context');
+    if (cEl) {
+      const p = cEl.querySelector('p') || document.createElement('p');
+      p.textContent = dilemma.context;
+      if (!cEl.querySelector('p')) cEl.appendChild(p);
+    }
+    const aEl = document.getElementById('detail-answer');
+    if (aEl) {
+      const div = aEl.querySelector('div') || document.createElement('div');
+      div.textContent = dilemma.answer;
+      if (!aEl.querySelector('div')) aEl.appendChild(div);
+    }
+    const prEl = document.getElementById('detail-prayer');
+    if (prEl) {
+      const p = prEl.querySelector('p') || document.createElement('p');
+      p.textContent = dilemma.prayer;
+      if (!prEl.querySelector('p')) prEl.appendChild(p);
+    }
+    
+    const modalRef = document.getElementById('modal-verse-ref');
+    if (modalRef) modalRef.textContent = dilemma.verseRef;
+    const modalText = document.getElementById('modal-verse-text');
+    if (modalText) modalText.textContent = dilemma.verseText;
   },
 
   toggleModal: (modalId, show) => {
