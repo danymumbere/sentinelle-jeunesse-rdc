@@ -42,11 +42,12 @@ const app = {
       deferredPrompt = e;
     });
 
-    // Onboarding check
+    // Onboarding check - assure que 'home' est toujours visible si onboarding fait, et charge les éléments dynamiques
     if (!storage.isOnboardingDone()) {
       ui.showPage('onboarding');
     } else {
       ui.showPage('home');
+      app.renderHomeContent();
     }
 
     // Theme & Font
@@ -187,6 +188,7 @@ const app = {
     document.getElementById('onboarding-start').addEventListener('click', () => {
       storage.setOnboardingDone();
       ui.showPage('home');
+      app.renderHomeContent();
     });
 
     // PWA Install Button
